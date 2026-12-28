@@ -1,0 +1,1144 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Trâm 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #08080d;
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* MƯA */
+
+.rain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: .35;
+    background-image:
+        linear-gradient(transparent, rgba(255,255,255,.25)),
+        repeating-linear-gradient(
+            105deg,
+            transparent 0px,
+            transparent 15px,
+            rgba(255,255,255,.17) 16px,
+            transparent 17px
+        );
+    background-size: 100% 100%, 90px 160px;
+    animation: rainFall .35s linear infinite;
+}
+
+@keyframes rainFall {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 0 0, -30px 160px; }
+}
+
+/* ÂM THANH */
+
+#soundButton {
+    position: fixed;
+    z-index: 100;
+    top: 18px;
+    right: 18px;
+    padding: 11px 17px;
+    border-radius: 30px;
+    border: 1px solid #ffffff55;
+    background: #17131dbb;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+/* MÀN HÌNH ĐẦU */
+
+#intro {
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px 15px;
+    background:
+        linear-gradient(#08080dcc, #08080df0),
+        url("images/chapter1-bg.jpg") center/cover;
+}
+
+.intro-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.intro-title h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    color: #ffb4cb;
+    text-shadow: 0 0 25px #ff397b;
+    margin-bottom: 15px;
+}
+
+.intro-title p {
+    color: #c5aeb9;
+    letter-spacing: 2px;
+}
+
+.heart-list {
+    display: flex;
+    justify-content: center;
+    gap: clamp(25px, 8vw, 85px);
+    flex-wrap: wrap;
+}
+
+.heart-option {
+    border: none;
+    background: transparent;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: .3s;
+}
+
+.heart-option:hover {
+    transform: translateY(-12px) scale(1.1);
+}
+
+.heart-icon {
+    font-size: 75px;
+    filter: drop-shadow(0 0 18px #ff376c);
+    animation: heartbeat 1.5s infinite;
+}
+
+.heart-option.unlocked .heart-icon {
+    filter: drop-shadow(0 0 22px #8dffb1);
+}
+
+.heart-option span:last-child {
+    font-size: 14px;
+    color: #e5bdca;
+    letter-spacing: 2px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.13); }
+}
+
+#enterStory {
+    display: none;
+    margin-top: 50px;
+    border: 1px solid #ff8eaf;
+    border-radius: 40px;
+    background: #a32c55;
+    color: white;
+    padding: 15px 35px;
+    font-size: 16px;
+    box-shadow: 0 0 25px #ff397b55;
+}
+
+/* HỘP THOẠI */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: #05040be8;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: min(440px, 100%);
+    padding: 35px 25px;
+    border: 1px solid #ff8bad66;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #251522, #100e19);
+    box-shadow: 0 0 45px #ff367b30;
+    text-align: center;
+    position: relative;
+}
+
+.modal-box h2 {
+    color: #ffb4cb;
+    margin-bottom: 15px;
+}
+
+.modal-box p {
+    color: #d8c2ce;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.password-input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #b45c7a;
+    border-radius: 12px;
+    background: #100b14;
+    color: white;
+    font-size: 17px;
+    text-align: center;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+.action-btn {
+    border: none;
+    background: linear-gradient(120deg, #b83260, #e65d87);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    margin: 5px;
+    font-size: 15px;
+}
+
+.close-btn {
+    background: #40313c;
+}
+
+/* CHÌA KHÓA */
+
+.lock-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin: 30px 0;
+}
+
+.key {
+    font-size: 52px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    position: relative;
+    z-index: 5;
+}
+
+.key:active {
+    cursor: grabbing;
+}
+
+.lock {
+    width: 75px;
+    height: 75px;
+    border: 2px dashed #ff9fbd;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 38px;
+    transition: .2s;
+}
+
+.lock.over {
+    background: #ff397b44;
+    box-shadow: 0 0 25px #ff397b;
+    transform: scale(1.12);
+}
+
+.drag-hint {
+    color: #bba6b1;
+    font-size: 13px;
+}
+
+/* CHUYỂN CẢNH */
+
+#story {
+    display: none;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #08070d;
+}
+
+.chapter-bg {
+    position: fixed;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    z-index: 0;
+    transition: opacity 1s;
+}
+
+.chapter-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        #08070b99,
+        #09070ddd
+    );
+    z-index: 1;
+}
+
+.chapter-content {
+    position: relative;
+    z-index: 2;
+    width: min(850px, 92%);
+    margin: auto;
+    padding: 100px 0 55px;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.chapter-number {
+    color: #ff9dbb;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.chapter-title {
+    font-size: clamp(28px, 5vw, 46px);
+    color: #ffe1eb;
+    text-shadow: 0 0 25px #ff397b55;
+    margin-bottom: 35px;
+    line-height: 1.4;
+}
+
+.chapter-text {
+    width: 100%;
+    white-space: pre-line;
+    line-height: 2;
+    font-size: clamp(16px, 2.3vw, 19px);
+    color: #f3e6ec;
+    background: #100c1599;
+    border: 1px solid #ffffff20;
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    text-align: left;
+    box-shadow: 0 0 40px #0005;
+}
+
+.chapter-navigation {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.chapter-navigation button {
+    padding: 13px 25px;
+    border-radius: 30px;
+    border: 1px solid #ff91b1;
+    color: white;
+    background: #a52c57cc;
+}
+
+.chapter-navigation button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.progress {
+    color: #d7aabb;
+    margin-top: 22px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* TRÁI TIM TAN VỠ */
+
+.broken-heart {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 0 20px #ff4779);
+    animation: heartbeat 2s infinite;
+}
+
+.end-text {
+    text-align: center;
+    font-size: clamp(19px, 3vw, 25px);
+    color: #ffd9e5;
+    line-height: 2;
+    text-shadow: 0 0 15px #ff397b;
+}
+
+.end-title {
+    font-size: 36px;
+    color: #ffb1c8;
+    margin-bottom: 30px;
+}
+
+@media(max-width: 550px) {
+    .heart-icon {
+        font-size: 65px;
+    }
+
+    .chapter-text {
+        padding: 22px 18px;
+    }
+
+    .chapter-content {
+        padding-top: 85px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="rain"></div>
+
+<button id="soundButton" onclick="toggleSound()">
+    🔇 Bật âm thanh
+</button>
+
+<audio id="rainAudio" loop preload="auto">
+    <source src="sounds/rain.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="musicAudio" loop preload="auto">
+    <source src="sounds/sad-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MÀN HÌNH CHỌN TRÁI TIM -->
+
+<section id="intro" class="screen active">
+
+    <div class="intro-title">
+        <h1>Three little hearts 💗</h1>
+        <p>Chọn một trái tim để bắt đầu...</p>
+    </div>
+
+    <div class="heart-list">
+
+        <button class="heart-option" id="heart1"
+            onclick="selectHeart(1)">
+            <span class="heart-icon">💔</span>
+            <span>TRÁI TIM 01</span>
+        </button>
+
+        <button class="heart-option" id="heart2"
+            onclick="selectHeart(2)">
+            <span class="heart-icon">💗</span>
+            <span>TRÁI TIM 02</span>
+        </button>
+
+        <button class="heart-option" id="heart3"
+            onclick="selectHeart(3)">
+            <span class="heart-icon">🖤</span>
+            <span>TRÁI TIM 03</span>
+        </button>
+
+    </div>
+
+    <button id="enterStory" onclick="startStory()">
+        Bước vào câu chuyện 💌
+    </button>
+
+</section>
+
+<!-- HỘP THOẠI -->
+
+<div class="modal" id="modal">
+    <div class="modal-box" id="modalContent"></div>
+</div>
+
+<!-- PHẦN CÂU CHUYỆN -->
+
+<section id="story">
+
+    <div class="chapter-bg" id="chapterBg"></div>
+    <div class="chapter-overlay"></div>
+
+    <div class="chapter-content">
+
+        <div class="chapter-number" id="chapterNumber">
+            CHAPTER 01
+        </div>
+
+        <svg class="broken-heart" viewBox="0 0 120 120"
+            id="brokenHeart">
+            <path d="M60 105
+                C45 90 8 63 8 36
+                C8 12 37 2 60 29
+                C83 2 112 12 112 36
+                C112 63 75 90 60 105Z"
+                fill="#d83d68"
+                stroke="#ff9ab5"
+                stroke-width="2"/>
+
+            <path d="M57 20 L47 43 L65 51
+                L49 68 L69 80 L58 100"
+                fill="none"
+                stroke="#40101f"
+                stroke-width="5"
+                stroke-linejoin="round"/>
+
+            <path d="M52 35 L61 39
+                M51 48 L61 52
+                M53 62 L65 66
+                M56 76 L67 80"
+                stroke="#ffe1eb"
+                stroke-width="2"
+                stroke-linecap="round"/>
+        </svg>
+
+        <h1 class="chapter-title" id="chapterTitle"></h1>
+
+        <div class="chapter-text" id="chapterText"></div>
+
+        <div class="chapter-navigation">
+            <button onclick="previousChapter()" id="prevBtn">
+                ← Quay lại
+            </button>
+
+            <button onclick="nextChapter()" id="nextBtn">
+                Tiếp theo →
+            </button>
+        </div>
+
+        <div class="progress" id="progress"></div>
+
+    </div>
+
+</section>
+
+<script>
+
+/* =========================
+   ÂM THANH
+========================= */
+
+const rainAudio = document.getElementById("rainAudio");
+const musicAudio = document.getElementById("musicAudio");
+const soundButton = document.getElementById("soundButton");
+
+let soundOn = false;
+
+rainAudio.volume = 0.35;
+musicAudio.volume = 0.25;
+
+async function toggleSound() {
+
+    if (!soundOn) {
+
+        try {
+            await Promise.all([
+                rainAudio.play(),
+                musicAudio.play()
+            ]);
+
+            soundOn = true;
+            soundButton.textContent = "🔊 Tắt âm thanh";
+
+        } catch (error) {
+            soundButton.textContent = "⚠️ Bấm lại để bật";
+        }
+
+    } else {
+
+        rainAudio.pause();
+        musicAudio.pause();
+
+        soundOn = false;
+        soundButton.textContent = "🔇 Bật âm thanh";
+    }
+}
+
+
+/* =========================
+   TRẠNG THÁI TRÁI TIM
+========================= */
+
+let unlocked = [false, false, false];
+let selectedHeart = 0;
+
+const modal = document.getElementById("modal");
+const modalContent = document.getElementById("modalContent");
+
+function selectHeart(number) {
+
+    selectedHeart = number;
+
+    // Bắt đầu âm thanh sau tương tác đầu tiên
+    if (!soundOn) {
+        toggleSound();
+    }
+
+    if (unlocked[number - 1]) {
+        showMessage(
+            "Trái tim này đã được mở rồi 💗",
+            "Hãy khám phá những trái tim còn lại nhé."
+        );
+        return;
+    }
+
+    if (number === 1 || number === 2) {
+        showPassword(number);
+    }
+
+    if (number === 3) {
+        showThirdHeart();
+    }
+}
+
+function updateHeartStatus(number) {
+
+    unlocked[number - 1] = true;
+
+    const heart = document.getElementById("heart" + number);
+    heart.classList.add("unlocked");
+
+    heart.querySelector(".heart-icon").textContent = "💖";
+
+    if (unlocked.every(value => value)) {
+        document.getElementById("enterStory").style.display = "block";
+    }
+}
+
+
+/* =========================
+   MẬT KHẨU
+========================= */
+
+function showPassword(number) {
+
+    modal.classList.add("show");
+
+    modalContent.innerHTML = `
+        <h2>Trái tim số ${number} 💗</h2>
+        <p>Muốn mở trái tim này thì cần một mật mã...</p>
+
+        <input
+            class="password-input"
+            id="passwordInput"
+            type="password"
+            placeholder="Nhập mật khẩu..."
+        >
+
+        <br>
+
+        <button class="action-btn"
+            onclick="checkPassword(${number})">
+            Xác nhận
+        </button>
+
+        <button class="action-btn close-btn"
+            onclick="closeModal()">
+            Đóng
+        </button>
+
+        <p id="passwordError"
+            style="color:#ff789d; margin-top:15px;">
+        </p>
+    `;
+
+    setTimeout(() => {
+        document.getElementById("passwordInput").focus();
+    }, 100);
+}
+
+function checkPassword(number) {
+
+    const input = document.getElementById("passwordInput").value;
+
+    const passwords = {
+        1: "17042011",
+        2: "24072012"
+    };
+
+    if (input !== passwords[number]) {
+
+        document.getElementById("passwordError").textContent =
+            "Sai mật khẩu rồi, thử lại nhé 💔";
+
+        return;
+    }
+
+    if (number === 1) {
+        showFirstKey();
+    }
+
+    if (number === 2) {
+        showSecondHeart();
+    }
+}
+
+
+/* =========================
+   TRÁI TIM 1 - CHÌA KHÓA
+========================= */
+
+function showFirstKey() {
+
+    modalContent.innerHTML = `
+        <h2>Một chiếc chìa khóa... 🗝️</h2>
+
+        <p>
+            Trái tim này đã từng tan vỡ.
+            Hãy tự tay đưa chìa khóa vào ổ khóa
+            để mở nó nhé.
+        </p>
+
+        <div class="lock-area">
+            <div class="key" id="dragKey">🗝️</div>
+            <div class="lock" id="lockTarget">🔒</div>
+        </div>
+
+        <div class="drag-hint">
+            Nhấn giữ chìa khóa rồi kéo vào ổ khóa
+        </div>
+
+        <p id="dragStatus"></p>
+
+        <button class="action-btn close-btn"
+            onclick="closeModal()">
+            Để sau
+        </button>
+    `;
+
+    enableDrag("first");
+}
+
+
+/* =========================
+   TRÁI TIM 2
+========================= */
+
+function showSecondHeart() {
+
+    modalContent.innerHTML = `
+        <div style="font-size:65px; animation:heartbeat 1s infinite">
+            💗
+        </div>
+
+        <h2>Liệu em có thật sự yêu anh?</h2>
+
+        <p>
+            Có những điều dù đã biết câu trả lời
+            nhưng vẫn muốn được nghe một lần nữa.
+        </p>
+
+        <button class="action-btn"
+            onclick="finishSecondHeart()">
+            Tiếp tục 💗
+        </button>
+    `;
+}
+
+function finishSecondHeart() {
+
+    updateHeartStatus(2);
+
+    showMessage(
+        "Trái tim thứ hai đã mở 💗",
+        "Liệu em có thật sự yêu anh?"
+    );
+}
+
+
+/* =========================
+   TRÁI TIM 3
+========================= */
+
+function showThirdHeart() {
+
+    modal.classList.add("show");
+
+    modalContent.innerHTML = `
+        <h2>Đen thôi, đỏ quên đi 🖤</h2>
+
+        <p>
+            Không cần mật khẩu.
+            Nhưng vẫn cần một chiếc chìa khóa...
+        </p>
+
+        <button class="action-btn"
+            onclick="showThirdKey()">
+            Tiếp tục
+        </button>
+    `;
+}
+
+function showThirdKey() {
+
+    modalContent.innerHTML = `
+        <h2>Chìa khóa cuối cùng 🗝️</h2>
+
+        <p>
+            Hãy kéo chìa khóa vào ổ khóa
+            để mở trái tim cuối cùng.
+        </p>
+
+        <div class="lock-area">
+            <div class="key" id="dragKey">🗝️</div>
+            <div class="lock" id="lockTarget">🔒</div>
+        </div>
+
+        <div class="drag-hint">
+            Nhấn giữ và kéo chìa khóa vào ổ khóa
+        </div>
+
+        <p id="dragStatus"></p>
+
+        <button class="action-btn close-btn"
+            onclick="closeModal()">
+            Để sau
+        </button>
+    `;
+
+    enableDrag("third");
+}
+
+
+/* =========================
+   KÉO THẢ CHÌA KHÓA
+========================= */
+
+function enableDrag(type) {
+
+    const key = document.getElementById("dragKey");
+    const lock = document.getElementById("lockTarget");
+    const status = document.getElementById("dragStatus");
+
+    let dragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    key.addEventListener("pointerdown", function(event) {
+
+        dragging = true;
+
+        const rect = key.getBoundingClientRect();
+
+        offsetX = event.clientX - rect.left;
+        offsetY = event.clientY - rect.top;
+
+        key.style.position = "fixed";
+        key.style.left = rect.left + "px";
+        key.style.top = rect.top + "px";
+        key.style.zIndex = "200";
+
+        key.setPointerCapture(event.pointerId);
+    });
+
+    key.addEventListener("pointermove", function(event) {
+
+        if (!dragging) return;
+
+        key.style.left = (event.clientX - offsetX) + "px";
+        key.style.top = (event.clientY - offsetY) + "px";
+
+        const rect = lock.getBoundingClientRect();
+
+        const inside =
+            event.clientX >= rect.left - 15 &&
+            event.clientX <= rect.right + 15 &&
+            event.clientY >= rect.top - 15 &&
+            event.clientY <= rect.bottom + 15;
+
+        lock.classList.toggle("over", inside);
+    });
+
+    key.addEventListener("pointerup", function(event) {
+
+        if (!dragging) return;
+
+        dragging = false;
+
+        const rect = lock.getBoundingClientRect();
+
+        const inside =
+            event.clientX >= rect.left - 15 &&
+            event.clientX <= rect.right + 15 &&
+            event.clientY >= rect.top - 15 &&
+            event.clientY <= rect.bottom + 15;
+
+        lock.classList.remove("over");
+
+        if (inside) {
+
+            lock.textContent = "🔓";
+            key.style.display = "none";
+
+            status.textContent = "Đã mở khóa thành công 💗";
+
+            setTimeout(() => {
+
+                if (type === "first") {
+                    updateHeartStatus(1);
+
+                    showMessage(
+                        "Trái tim đã được chắt vá 💗",
+                        "Có những trái tim từng tan vỡ nhưng vẫn có thể được chữa lành."
+                    );
+                }
+
+                if (type === "third") {
+                    updateHeartStatus(3);
+
+                    showMessage(
+                        "Trái tim cuối cùng đã mở 💗",
+                        "Cả ba trái tim đã được mở."
+                    );
+                }
+
+            }, 700);
+
+        } else {
+
+            key.style.position = "relative";
+            key.style.left = "0";
+            key.style.top = "0";
+
+            status.textContent = "Chưa đúng vị trí, thử lại nhé!";
+        }
+    });
+}
+
+
+/* =========================
+   THÔNG BÁO
+========================= */
+
+function showMessage(title, message) {
+
+    modal.classList.add("show");
+
+    modalContent.innerHTML = `
+        <h2>${title}</h2>
+        <p>${message}</p>
+
+        <button class="action-btn"
+            onclick="closeModal()">
+            Đóng 💗
+        </button>
+    `;
+}
+
+function closeModal() {
+    modal.classList.remove("show");
+}
+
+
+/* =========================
+   NỘI DUNG 7 CHƯƠNG
+========================= */
+
+const chapters = [
+
+{
+    title: "1 trái tim nhiều tan vỡ được chắt vá",
+    text: `Có những trái tim từng tan vỡ,
+có những vết nứt chẳng thể biến mất.
+
+Nhưng đôi khi chỉ cần một người đủ quan trọng,
+ta lại muốn thử ghép những mảnh vỡ ấy lại một lần nữa.
+
+💗`
+},
+
+{
+    title: "Tâm sự",
+    text: `1. tại sao lại ko ctay?
+
+vì anh yiuuu yiuuuu cực kì hem bt nx anh có thể từ bỏ cả người anh cực kì thik vì hem mún yiuu bùn hem mún yiuu khóc hem mún yiuu phải j cả anh chỉ mún yiuu vui lì có j vui thì kể choa nhua nghe lìi
+
+2. vì seo lại yiu em ?
+
+thì tại vì anh thấy yiuuu rất lè ĐB thật sự lè rất ĐB yiuu lèm anh thay đổi rất nhìu thứ hem kể hết đựt ban đầu thì chỉ định choa zui thui mò anh thật sự bắt đầu thik yiuu thật từ lúc đú lè yiuuu gòi nhx mò lúc đú trẻ con quớ h trưởng thành gòi thấy lúc đú cx cx đựt
+
+:)) nói chung lè cực kì yiuuu yiuuu lè ngừi duy nhất trg số ngừi anh quen lèm anh khóc
+
+3. nếu mò ctay?
+
+thì anh sẽ cố choa yiuu ở lại nếu mò hem đựt thì thui ạaa anh hem quản quyết định của yiuu thì yiuu quyết anh hem cóa quyền j cả`
+},
+
+{
+    title: "Những chuyện cũ",
+    text: `còn cái chuỵn ngừi cũ thì anh kệ anh cx chả qtam nhx mò yiuu nói nhìu anh bùn ó trừi anh bỏ tình cảm nhất thời mạnh liệt để yiuu yiuuu mò yiuu cứ nấy chuỵn đú ra nói xoáy hem anh bùn bùn cực kỳ chuỵn cũ thì choa qua đuy cứ gợi lại hoài còn chuỵn nyc của yiuuu anh cũ kệ mò có bao h anh nói xoáy hem có mỗi mình yiu lèm z bùn thật sự`
+},
+
+{
+    title: "Thật ra anh thoáng lắm",
+    text: `yiuu hỏi j cx đựt anh trl đựt câu nào thì anh trl từ lúc yiuu đến h anh hem dấu yiuu chuỵn j anh khen thì lè khen thiệccc hem điiuuu mmof yiuu cứ bảo anh bốc`
+},
+
+{
+    title: "thổ nộ",
+    text: `hem dấu yiuu nữa hem phải lè anh hem bùn mò cóa nhìu lúc anh bùn anh chỉ bt nuốt lại vào trg hem thì khóc 1 lượt choa hít nhx mò hít đựt 1 thời gian thì lại đầy anh hem nói đùa đu nhx mò anh nói thiecc có lẽ sẽ có 1 ngày anh thật sự đồng ý câu ctay ...`
+},
+
+{
+    title: "Những kỷ niệm nhỏ xíu 💗",
+    text: `yiuu yiuu thì cóa nhìu kỷ niệm lém như lè:
+
+lần đầu call lì kỷ niệm 1 năm yiuu nhau lì đón giao thừa với nhau lì
+
+mấy lần giận dỗi cutee lì
+
+mấy chuỵn nhỏ nhặt lì như vẽ tên anh lì
+
+làm trò con bòa với nhau lì`
+},
+
+{
+    title: "Nếu được chọn lại",
+    text: `nếu mò được chọn lại anh vẫn sẽ chọn yiuu trừ j anh bt kế quả của anh zới yiuu thì nó sẽ khéc
+
+có 1 số đìu lè yiuuu đừng có nhắc lại mấy người mò anh khên hoặc è thik đựt hemm anh cóa yiuu ddu kệ mẹ họ
+
+mong lè năm sau anh zới yiuu vẫn cóa thể call và nói chuỵn với nhau như bây h`
+}
+
+];
+
+
+/* =========================
+   ĐIỀU KHIỂN CHƯƠNG
+========================= */
+
+let currentChapter = 0;
+
+function startStory() {
+
+    document.getElementById("intro").classList.remove("active");
+    document.getElementById("intro").style.display = "none";
+
+    document.getElementById("story").style.display = "flex";
+
+    currentChapter = 0;
+
+    renderChapter();
+}
+
+function renderChapter() {
+
+    const chapter = chapters[currentChapter];
+
+    const story = document.getElementById("story");
+    const bg = document.getElementById("chapterBg");
+
+    bg.style.backgroundImage =
+        `url("images/chapter${currentChapter + 1}-bg.jpg")`;
+
+    document.getElementById("chapterNumber").textContent =
+        "CHAPTER " + String(currentChapter + 1).padStart(2, "0");
+
+    document.getElementById("chapterTitle").textContent =
+        chapter.title;
+
+    document.getElementById("chapterText").textContent =
+        chapter.text;
+
+    document.getElementById("progress").textContent =
+        `${currentChapter + 1} / ${chapters.length}`;
+
+    document.getElementById("prevBtn").disabled =
+        currentChapter === 0;
+
+    document.getElementById("nextBtn").textContent =
+        currentChapter === chapters.length - 1
+        ? "Đọc lời cuối 💗"
+        : "Tiếp theo →";
+
+    document.getElementById("brokenHeart").style.display =
+        currentChapter === 0 ? "block" : "none";
+}
+
+function nextChapter() {
+
+    if (currentChapter < chapters.length - 1) {
+
+        currentChapter++;
+        renderChapter();
+
+    } else {
+
+        showEnding();
+    }
+}
+
+function previousChapter() {
+
+    if (currentChapter > 0) {
+
+        currentChapter--;
+        renderChapter();
+    }
+}
+
+
+/* =========================
+   ĐOẠN KẾT
+========================= */
+
+function showEnding() {
+
+    document.getElementById("chapterNumber").textContent =
+        "THE END";
+
+    document.getElementById("chapterTitle").textContent =
+        "Dành cho Trâm 💗";
+
+    document.getElementById("brokenHeart").style.display = "none";
+
+    document.getElementById("chapterText").innerHTML = `
+        <div class="end-text">
+            dưn rất yiuu trăm nhx mò trăm hem tin dưn thiecc sự lè rắt rắt yiuu trăm trăm thử kím coi xem cóa ai mò lại làm wed chúc hemm cóa anh từ bỏ ngừi mình thik vì ngừi mình yiuu hemmm
+        </div>
+    `;
+
+    document.getElementById("prevBtn").textContent =
+        "← Xem lại";
+
+    document.getElementById("prevBtn").disabled = false;
+
+    document.getElementById("prevBtn").onclick = function() {
+        currentChapter = chapters.length - 1;
+        renderChapter();
+
+        this.onclick = previousChapter;
+        this.textContent = "← Quay lại";
+    };
+
+    document.getElementById("nextBtn").style.display = "none";
+
+    document.getElementById("progress").textContent =
+        "24 / 12 / 2026 💗";
+}
+
+</script>
+
+</body>
+</html>
